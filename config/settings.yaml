@@ -1,0 +1,76 @@
+data:
+  uw:
+    poll_interval_seconds: 30
+  yahoo:
+    timeframes: ["5m", "15m"]
+    refresh_on_close: true
+
+filters:
+  exclude_tickers: ["SPX","SPXW","NDX"]
+  max_spread_pct: 0.02
+  min_vol_oi_ratio: 1.2
+  event_lookahead_days: 3
+  time_of_day_cutoff: "14:00"
+
+ema:
+  gap_min_pct: 0.001
+  slope_min_pct: 0.0
+  confirm_bars: 2
+
+dte_policy:
+  tp1_pct: 0.30
+  sl_pct: 0.30
+  hold_horizon_days: [1,2]
+  weights:
+    wH: 1.0
+    wS: 0.8
+    wTheta: 0.5
+    wSpread: 0.5
+    wEvent: 0.5
+
+scoring_weights:
+  flow: 0.30
+  ema: 0.22
+  structure: 0.12
+  iv_skew: 0.10
+  liquidity: 0.10
+  model_edge: 0.10
+  penalties:
+    event: 0.15
+    decay: 0.15
+    spread: 0.15
+    concentration: 0.10
+
+sa:
+  alpha: 0.98
+  iters_per_temp: 150
+  reheat_every: 8
+  seeds: 3
+  tmin: 0.001
+
+execution:
+  max_per_trade_usd: 1000
+  max_contracts: 5
+  entry_mid_offset: 0.35
+  tp1: 0.30
+  tp1_take: 0.50
+  tp2: 0.50
+  trail_lock: 0.27
+  time_stop_days: 2
+
+discord:
+  cooldown_seconds_per_ticker: 600
+  max_alerts_per_hour: 6
+
+health:
+  staleness_max_seconds: 180
+  daily_drawdown_pause_usd: 500
+
+paper_account:
+  starting_cash_usd: 50000
+  allow_short_options: false
+  max_positions: 10
+  max_contracts_per_trade: 5
+  commission_per_contract: 0.00
+  slippage_budget_pct: 0.0035   # 0.35% vs mid on entry by default
+  oco_enabled: true
